@@ -1,0 +1,14 @@
+fixture: h03_blank_row_inside.xlsx
+description: 'Tabela de 20 linhas de dados (linhas 2 a 21) com a linha 6 totalmente vazia no meio: 19 linhas de dados reais. AMBÍGUO: dividir
+  em 2 blocos (A1:C5 e A7:C21) ou manter 1 bloco — ambos aceitos; o que se exige é que o total ingerido na aba seja 19 linhas (sheet_row_total),
+  sem perder nem duplicar linhas, e que a linha vazia 6 não vire registro. Verificação de valores via _source_row: 5 -> id 4, 7 -> id 6 (se o
+  2º bloco não tiver cabeçalho próprio, as linhas podem sair com colunas genéricas — por isso só o total é afirmado).'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count_min: 1
+  convertible: true
+  sheet_row_total:
+    Dados: 19

@@ -1,0 +1,16 @@
+fixture: 13_power_query.xlsx
+description: 'Power Query: customXml com DataMashup (UTF-16, como no Excel real) e xl/connections.xml Mashup.OleDb. Dados salvos na aba são convertíveis;
+  a consulta não.'
+catalog:
+- 12
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  file_issues:
+  - code: POWER_QUERY|MASHUP|DATA_MODEL|CONNECTION
+    severity: error|warning
+  blocks:
+  - sheet: Consulta1
+    nth: 0
+    row_count: 4

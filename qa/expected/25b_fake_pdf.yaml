@@ -1,0 +1,12 @@
+fixture: 25b_fake_pdf.xlsx
+description: PDF renomeado para .xlsx.
+catalog:
+- 21
+password: null
+expect:
+  file_status: error
+  convertible: false
+  block_count: 0
+  file_issues:
+  - code: CORRUPT|INVALID|UNSUPPORTED|FORMAT|PARSE
+    severity: error

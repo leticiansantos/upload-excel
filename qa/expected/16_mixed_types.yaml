@@ -1,0 +1,76 @@
+fixture: 16_mixed_types.xlsx
+description: 'Tipos mistos: código 50/50 (→STRING), valor 97% número (→número, 3 nulos), nota 90% número (→STRING), data 96% data.'
+catalog:
+- 15
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Misto
+    nth: 0
+    range: A1:E101
+    row_count: 100
+    status: warning
+    issues:
+    - code: MIXED|TYPE
+      severity: warning
+      column: valor
+      affected_count: 3
+    - code: ^MIXED_TYPES$
+      severity: warning
+      column: codigo
+      affected_count: 50
+    - code: ^MIXED_TYPES$
+      severity: warning
+      column: nota
+      affected_count: 10
+    - code: MIXED|TYPE
+      severity: warning
+      column: data
+      affected_count: 4
+    columns:
+    - name: codigo
+      type: STRING
+    - name: valor
+      type: BIGINT
+    - name: nota
+      type: STRING
+    - name: data
+      type: DATE
+    - name: ativo
+      type: BOOLEAN
+    delta:
+      row_count: 100
+      values:
+      - source_row: 2
+        column: codigo
+        equals: '0'
+      - source_row: 3
+        column: codigo
+        equals: A1
+      - source_row: 12
+        column: valor
+        is_null: true
+      - source_row: 13
+        column: valor
+        equals: '33'
+      - source_row: 2
+        column: nota
+        equals: abc
+      - source_row: 3
+        column: nota
+        equals: '1'
+      - source_row: 22
+        column: data
+        is_null: true
+      - source_row: 23
+        column: data
+        equals: '2025-01-22'
+      sql:
+      - query: SELECT count(valor), count(data), sum(CAST(ativo AS INT)) FROM {table}
+        equals:
+        - - '97'
+          - '96'
+          - '34'

@@ -1,0 +1,30 @@
+fixture: h05a_dimension_huge.xlsx
+description: 'Tag <dimension> do XML da aba mentindo (A1:Z100000) enquanto os dados reais são A1:C11: o conversor deve ler as células reais (10
+  linhas), sem criar milhares de linhas vazias nem estourar tempo/memória.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  max_block_rows: 100
+  blocks:
+  - sheet: Dados
+    nth: 0
+    range: A1:C11
+    header_row: 1
+    row_count: 10
+    columns:
+    - name: id
+      type: BIGINT
+    - name: nome
+      type: STRING
+    - name: valor
+      type: DOUBLE
+    delta:
+      row_count: 10
+      values:
+      - source_row: 11
+        column: nome
+        equals: Nome 10

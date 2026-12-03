@@ -1,0 +1,54 @@
+fixture: h01_sheet_names.xlsx
+description: 'Nomes de aba com espaços, parênteses, acentos e ''&'' (''Vendas 2026 (Q1)'', ''Relatório & Custos'') e duas abas cujo nome sanitiza
+  para o mesmo nome de tabela (''Vendas'' e ''VENDAS '' com espaço final). Cada aba vira um bloco com os dados corretos e o suggested_table_name
+  deve ser único no arquivo (unique_table_names). AMBÍGUO: o formato exato dos nomes de tabela (ex.: vendas_2026_q1) e o sufixo usado para desambiguar
+  não são verificados; AMBÍGUO: se o nome da aba é reportado com ou sem o espaço final.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  sheet_count: 4
+  block_count: 4
+  convertible: true
+  unique_table_names: true
+  forbidden_issues:
+  - CORRUPT
+  - ERROR
+  blocks:
+  - sheet: Vendas 2026 (Q1)
+    nth: 0
+    header_row: 1
+    row_count: 5
+    delta:
+      row_count: 5
+      values:
+      - source_row: 2
+        column: valor
+        equals: '10'
+  - sheet: Relatório & Custos
+    nth: 0
+    header_row: 1
+    row_count: 6
+    delta:
+      row_count: 6
+  - sheet: Vendas
+    nth: 0
+    header_row: 1
+    row_count: 3
+    delta:
+      row_count: 3
+      values:
+      - source_row: 2
+        column: valor
+        equals: '12'
+  - sheet: 'VENDAS '
+    nth: 0
+    header_row: 1
+    row_count: 4
+    delta:
+      row_count: 4
+      values:
+      - source_row: 2
+        column: valor
+        equals: '13'

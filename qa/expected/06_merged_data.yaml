@@ -1,0 +1,38 @@
+fixture: 06_merged_data.xlsx
+description: Coluna Região com células mescladas verticalmente (deve ser preenchida para baixo).
+catalog:
+- 5
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Vendedores
+    nth: 0
+    range: A1:D8
+    row_count: 7
+    status: warning
+    issues:
+    - code: MERGED
+      severity: warning
+    delta:
+      row_count: 7
+      result_status: converted_with_warnings
+      values:
+      - source_row: 3
+        column: regiao
+        equals: Sul
+      - source_row: 4
+        column: regiao
+        equals: Sul
+      - source_row: 7
+        column: regiao
+        equals: Norte
+      - source_row: 8
+        column: regiao
+        equals: Centro-Oeste
+      sql:
+      - query: SELECT count(*) FROM {table} WHERE regiao IS NULL
+        equals:
+        - - '0'

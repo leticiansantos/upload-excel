@@ -1,0 +1,14 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7,<3
+databricks-sdk>=0.40
+databricks-sql-connector>=3.4,<5
+openpyxl>=3.1.5
+xlrd>=2.0.1
+pyxlsb>=1.0.10
+msoffcrypto-tool>=5.4
+pandas>=2.2,<3
+pyarrow>=16
+charset-normalizer>=3.3
+olefile>=0.46

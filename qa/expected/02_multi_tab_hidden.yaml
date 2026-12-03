@@ -1,0 +1,68 @@
+fixture: 02_multi_tab_hidden.xlsx
+description: 'Cinco abas: três visíveis, uma oculta e uma ''veryHidden''.'
+catalog:
+- 1
+- 14
+password: null
+expect:
+  format: xlsx
+  sheet_count: 5
+  hidden_sheets:
+  - Oculta
+  - MuitoOculta
+  block_count: 5
+  convertible: true
+  file_issues:
+  - code: HIDDEN
+    severity: info
+  blocks:
+  - sheet: Clientes
+    nth: 0
+    range: A1:C6
+    row_count: 5
+    columns:
+    - name: codigo
+      type: BIGINT
+    - name: nome
+      type: STRING
+    - name: cidade
+      type: STRING
+    delta:
+      row_count: 5
+      values:
+      - source_row: 4
+        column: cidade
+        equals: Recife
+      - source_row: 6
+        column: nome
+        equals: Érica
+  - sheet: Produtos
+    nth: 0
+    range: A1:C5
+    row_count: 4
+    columns:
+    - name: sku
+      type: STRING
+    - name: descricao
+      type: STRING
+    - name: preco
+    delta:
+      row_count: 4
+      values:
+      - source_row: 3
+        column: preco
+        equals: '15.9'
+  - sheet: Pedidos
+    nth: 0
+    range: A1:C9
+    row_count: 8
+    delta:
+      row_count: 8
+  - sheet: Oculta
+    nth: 0
+    row_count: 3
+    delta:
+      row_count: 3
+  - sheet: MuitoOculta
+    nth: 0
+    row_count: 1

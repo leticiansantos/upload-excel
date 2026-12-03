@@ -1,0 +1,30 @@
+fixture: 12_pivot.xlsx
+description: Aba de dados + aba com pivot (partes xl/pivotTables e xl/pivotCache injetadas; sem relacionamento com a aba — limitação do gerador).
+catalog:
+- 11
+- 19
+password: null
+expect:
+  format: xlsx
+  convertible: true
+  block_count_min: 2
+  file_issues:
+  - code: PIVOT
+    severity: warning
+  blocks:
+  - sheet: Dados
+    nth: 0
+    range: A1:C13
+    row_count: 12
+    allow_dropped_issues:
+    - PIVOT_TABLE
+    delta:
+      row_count: 12
+      result_status: converted
+  - sheet: Dinamica
+    nth: 0
+    issues:
+    - code: PIVOT
+      severity: warning
+    delta:
+      result_status: converted_with_warnings

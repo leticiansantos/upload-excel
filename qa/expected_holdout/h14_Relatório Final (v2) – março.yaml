@@ -1,0 +1,27 @@
+fixture: h14_Relatório Final (v2) – março.xlsx
+description: 'Nome do arquivo com acentos, espaços, parênteses e travessão (–): a coluna de linhagem _source_file deve ser exatamente o nome original,
+  sem normalização/escape. AMBÍGUO: se o prefixo ''h14_'' é mantido por quem faz o upload — o nome comparado é o mesmo do arquivo enviado.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Dados
+    nth: 0
+    row_count: 3
+    delta:
+      row_count: 3
+      values:
+      - source_row: 3
+        column: nome
+        equals: João
+      sql:
+      - query: SELECT DISTINCT _source_file FROM {table}
+        equals:
+        - - h14_Relatório Final (v2) – março.xlsx
+      - query: SELECT DISTINCT _source_sheet FROM {table}
+        equals:
+        - - Dados

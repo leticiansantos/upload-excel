@@ -1,0 +1,31 @@
+fixture: 21_wide_250cols.xlsx
+description: 'Planilha larga: 250 colunas (até IP), 50 linhas.'
+catalog:
+- 22
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Largo
+    nth: 0
+    range: A1:IP51
+    row_count: 50
+    columns_subset: true
+    columns:
+    - name: metrica_001
+      type: BIGINT
+    - name: metrica_250
+      type: BIGINT
+    delta:
+      row_count: 50
+      values:
+      - source_row: 51
+        column: metrica_250
+        equals: '12201'
+      sql:
+      - query: SELECT count(*) FROM main.information_schema.columns WHERE table_schema = 'excel_ingestion_qa' AND table_name
+          = 'qa_21_wide_250cols_largo' AND column_name LIKE 'metrica%'
+        equals:
+        - - '250'

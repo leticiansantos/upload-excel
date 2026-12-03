@@ -1,0 +1,24 @@
+fixture: 24_encrypted.xlsx
+description: 'Pasta protegida por senha (ECMA-376 agile). Sem senha: needs_password; com ''Senha@123'': converte.'
+catalog:
+- 20
+password: Senha@123
+expect:
+  format: xlsx
+  needs_password: true
+  file_issues:
+  - code: ENCRYPT|PASSWORD
+    severity: error
+  after_password:
+    block_count: 1
+    file_status: ok|warning
+  blocks:
+  - sheet: Salarios
+    nth: 0
+    row_count: 3
+    delta:
+      row_count: 3
+      values:
+      - source_row: 3
+        column: salario
+        equals: '7200.5'

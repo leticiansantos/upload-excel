@@ -1,0 +1,36 @@
+fixture: h10_header_only_empty_col.xlsx
+description: 'Duas abas: ''SoCabecalho'' só tem a linha de cabeçalho (sem dados) -> bloco com erro BLOCK_NO_DATA, não ingerido; ''ColunaVazia''
+  tem 10 linhas e uma coluna ''observacao'' com cabeçalho mas totalmente vazia -> a coluna deve existir (3 colunas) com 0 valores não nulos e
+  10 linhas. AMBÍGUO: tipo da coluna vazia (STRING ou outro nulável) e o range exato do bloco (A1:C11 ou A1:B11) — não afirmados; AMBÍGUO: status
+  agregado do arquivo (warning vs error).'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  sheet_count: 2
+  convertible: true
+  blocks:
+  - sheet: SoCabecalho
+    nth: 0
+    status: error
+    ingest: false
+    issues:
+    - code: BLOCK_NO_DATA
+  - sheet: ColunaVazia
+    nth: 0
+    header_row: 1
+    row_count: 10
+    columns:
+    - name: id
+      type: BIGINT
+    - name: nome
+      type: STRING
+    - name: observacao
+    delta:
+      row_count: 10
+      sql:
+      - query: SELECT count(observacao), count(nome) FROM {table}
+        equals:
+        - - '0'
+          - '10'

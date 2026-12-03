@@ -1,0 +1,24 @@
+fixture: 08_formulas_no_cache.xlsx
+description: 'Arquivo gerado por sistema (openpyxl): fórmulas sem valor em cache. Deve virar erro na coluna, sem recálculo.'
+catalog:
+- 7
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  blocks:
+  - sheet: Gerado
+    nth: 0
+    range: A1:C11
+    row_count: 10
+    status: error
+    issues:
+    - code: FORMULA.*(CACHE|VALUE)
+      severity: error
+      column: total
+      affected_count: 10
+    columns:
+    - name: preco
+    - name: qtd
+      type: BIGINT
+    - name: total

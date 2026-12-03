@@ -1,0 +1,54 @@
+fixture: h07_csv_utf8_bom.csv
+description: 'CSV UTF-8 com BOM, vírgula, campos entre aspas com quebra de linha e vírgula embutidas, aspas escapadas e decimais com ponto. O
+  BOM não pode vazar para o nome da 1ª coluna (deve ser exatamente ''id''). Valores exatos; 5 registros. AMBÍGUO: _source_row dos registros após
+  a quebra de linha embutida (número do registro vs linha física) — por isso só a linha 2 é checada por _source_row e o resto por id; tipo de
+  ''valor'' (DOUBLE vs DECIMAL) não é afirmado.'
+catalog:
+- holdout
+password: null
+expect:
+  format: csv
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: '*'
+    nth: 0
+    row_count: 5
+    columns:
+    - name: id
+      type: BIGINT
+    - name: nome
+      type: STRING
+    - name: notas
+      type: STRING
+    - name: valor
+    delta:
+      row_count: 5
+      values:
+      - source_row: 2
+        column: nome
+        equals: José
+      - source_row: 2
+        column: notas
+        equals: Silva, João
+      - source_row: 2
+        column: valor
+        equals: '1234.5'
+      sql:
+      - query: SELECT notas FROM {table} WHERE id = 2
+        equals:
+        - - 'linha 1
+
+            linha 2'
+      - query: SELECT nome FROM {table} WHERE id = 3
+        equals:
+        - - Maria "Mimi"
+      - query: SELECT notas FROM {table} WHERE id = 4
+        equals:
+        - - a;b,c
+      - query: SELECT notas FROM {table} WHERE id = 5
+        equals:
+        - - ação
+      - query: SELECT round(sum(valor), 2) FROM {table}
+        equals:
+        - - '1352.24'

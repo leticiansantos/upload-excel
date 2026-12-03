@@ -1,0 +1,42 @@
+fixture: 29_client_registry.xlsx
+description: 'Cadastro: códigos/CPF/CEP como texto com zeros à esquerda (devem permanecer STRING), Sim/Não, data como texto, nomes com espaços,
+  cauda de 969 linhas vazias formatadas.'
+catalog:
+- 15
+- 18
+- 22
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Cadastro
+    nth: 0
+    range: A1:G31
+    row_count: 30
+    columns:
+    - name: codigo
+      type: STRING
+    - name: cpf
+      type: STRING
+    - name: nome
+      type: STRING
+    - name: nascimento
+    - name: ativo
+    - name: cep
+      type: STRING
+    - name: telefone
+      type: STRING
+    delta:
+      row_count: 30
+      values:
+      - source_row: 2
+        column: codigo
+        equals: '00001'
+      - source_row: 31
+        column: codigo
+        equals: '00030'
+      - source_row: 2
+        column: cep
+        equals: 01000-100

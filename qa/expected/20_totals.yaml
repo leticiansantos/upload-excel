@@ -1,0 +1,28 @@
+fixture: 20_totals.xlsx
+description: '10 linhas de dados + ''Subtotal'' e ''Total Geral'' com SUM no fim: sugerir exclusão.'
+catalog:
+- 19
+- 6
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Despesas
+    nth: 0
+    header_row: 1
+    issues:
+    - code: TOTAL
+      severity: warning
+    excluded_rows_contains:
+    - 12
+    - 13
+    delta:
+      row_count: 10
+      result_status: converted_with_warnings
+      sql:
+      - query: SELECT sum(valor), max(_source_row) FROM {table}
+        equals:
+        - - '800'
+          - '11'

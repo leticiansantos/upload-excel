@@ -1,0 +1,46 @@
+fixture: 27_ptbr_semicolon_latin1.csv
+description: CSV com ';', vírgula decimal pt-BR, datas dd/mm/aaaa, codificação latin-1 (Windows-1252) e CRLF.
+catalog:
+- 17
+- 21
+password: null
+expect:
+  format: csv
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: '*'
+    nth: 0
+    row_count: 5
+    columns:
+    - name: id
+      type: BIGINT
+    - name: nome
+      type: STRING
+    - name: cidade
+      type: STRING
+    - name: valor
+      type: DECIMAL(38,10)
+    - name: data
+      type: DATE
+    delta:
+      row_count: 5
+      values:
+      - source_row: 2
+        column: nome
+        equals: José
+      - source_row: 3
+        column: nome
+        equals: Conceição
+      - source_row: 5
+        column: cidade
+        equals: Florianópolis
+      - source_row: 2
+        column: valor
+        equals: '1234.56'
+      - source_row: 5
+        column: data
+        equals: '2026-04-03'
+      - source_row: 6
+        column: valor
+        is_null: true

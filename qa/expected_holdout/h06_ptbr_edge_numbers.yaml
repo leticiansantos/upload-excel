@@ -1,0 +1,64 @@
+fixture: h06_ptbr_edge_numbers.xlsx
+description: 'Números pt-BR como TEXTO em colunas de 20 linhas. Afirmado: ''contabil'' com negativo contábil ''(1.234,56)'' -> DECIMAL(38,10)
+  e valor -1234.56 (linha 2); ''moeda_neg'' com ''R$ -10,00'' e ''-R$10,00'' -> DECIMAL e valores -10 (linhas 2 e 3); ''milhar'' (pt-BR com ''1.234,5'')
+  e ''pct'' (''12,5 %'') -> DECIMAL(38,10). AMBÍGUO (não afirmado): ''milhar'' linha 8 (''1.234'' isolado: 1234 ou 1,234?), valor de ''pct'' (12,5
+  ou 0,125), ''usd'' (''US$ 12,00'' é moeda estrangeira: DECIMAL ou STRING), ''sci'' (''1,5e3'' notação científica pt-BR), ''bool'' (VERDADEIRO/FALSO:
+  BOOLEAN ou STRING) e ''espaco'' (''1 234,56'' com espaço como milhar).'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Texto
+    nth: 0
+    header_row: 1
+    row_count: 20
+    columns:
+    - name: id
+      type: BIGINT
+    - name: contabil
+      type: DECIMAL(38,10)
+    - name: moeda_neg
+      type: DECIMAL(38,10)
+    - name: milhar
+      type: DECIMAL(38,10)
+    - name: pct
+      type: DECIMAL(38,10)
+    - name: usd
+    - name: sci
+    - name: bool
+    - name: espaco
+    delta:
+      row_count: 20
+      types:
+        contabil: DECIMAL(38,10)
+        moeda_neg: DECIMAL(38,10)
+        milhar: DECIMAL(38,10)
+        pct: DECIMAL(38,10)
+      values:
+      - source_row: 2
+        column: contabil
+        equals: '-1234.56'
+      - source_row: 3
+        column: contabil
+        equals: '2469.12'
+      - source_row: 2
+        column: moeda_neg
+        equals: '-10'
+      - source_row: 3
+        column: moeda_neg
+        equals: '-10'
+      - source_row: 4
+        column: moeda_neg
+        equals: '1234.56'
+      - source_row: 2
+        column: milhar
+        equals: '2345.5'
+      sql:
+      - query: SELECT sum(contabil), sum(moeda_neg) FROM {table}
+        equals:
+        - - '12345.6000000000'
+          - '6097.8000000000'

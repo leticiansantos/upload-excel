@@ -1,0 +1,38 @@
+fixture: h13b_xlsx_content_named_xls.xls
+description: 'Arquivo .xlsx (OOXML/zip) salvo com extensão .xls. Mesmo critério de h13a: converter corretamente pelo conteúdo OU erro claro (UNSUPPORTED_FORMAT|FILE_CORRUPT).'
+catalog:
+- holdout
+password: null
+expect:
+  alternatives:
+  - file_status: ok|warning
+    convertible: true
+    block_count: 1
+    blocks:
+    - sheet: Dados
+      nth: 0
+      row_count: 5
+      columns:
+      - name: id
+        type: BIGINT
+      - name: nome
+        type: STRING
+      - name: valor
+        type: DOUBLE
+      delta:
+        row_count: 5
+        values:
+        - source_row: 2
+          column: nome
+          equals: José
+        - source_row: 3
+          column: valor
+          equals: '20.25'
+        - source_row: 6
+          column: nome
+          equals: Caio
+  - file_status: error
+    convertible: false
+    file_issues:
+    - code: UNSUPPORTED_FORMAT|FILE_CORRUPT
+      severity: error

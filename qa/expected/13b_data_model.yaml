@@ -1,0 +1,14 @@
+fixture: 13b_data_model.xlsx
+description: 'Data Model (Power Pivot) em xl/model/item.data: não extraível, deve ser informado.'
+catalog:
+- 12
+password: null
+expect:
+  format: xlsx
+  file_issues:
+  - code: DATA_MODEL|POWER_PIVOT|MODEL
+    severity: error|warning
+  blocks:
+  - sheet: Resumo
+    nth: 0
+    row_count: 1

@@ -1,0 +1,42 @@
+fixture: h08_csv_cp1252_euro.csv
+description: 'CSV Windows-1252 com '';'' e caracteres fora do latin-1 (€ 0x80, “ ” 0x93/0x94, – 0x96) além de acentos. A decodificação não pode
+  tratar como latin-1 (0x80-0x9F viram controles) nem como UTF-8 com ''?''/U+FFFD: ''€'', aspas curvas e travessão devem sobreviver. Valores pt-BR
+  ''1.234,56'' -> DECIMAL(38,10).'
+catalog:
+- holdout
+password: null
+expect:
+  format: csv
+  block_count: 1
+  convertible: true
+  forbidden_issues:
+  - CORRUPT
+  blocks:
+  - sheet: '*'
+    nth: 0
+    row_count: 3
+    columns:
+    - name: id
+      type: BIGINT
+    - name: texto
+      type: STRING
+    - name: valor
+      type: DECIMAL(38,10)
+    delta:
+      row_count: 3
+      values:
+      - source_row: 2
+        column: texto
+        equals: 'Preço: 10 €'
+      - source_row: 3
+        column: texto
+        equals: “aspas” e – travessão
+      - source_row: 4
+        column: texto
+        equals: Ação – não
+      - source_row: 2
+        column: valor
+        equals: '1234.56'
+      - source_row: 4
+        column: valor
+        equals: '5.5'

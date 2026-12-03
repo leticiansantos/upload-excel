@@ -1,0 +1,40 @@
+fixture: 05_multirow_merged_header.xlsx
+description: Cabeçalho em duas linhas com células mescladas (Vendas/Custos × Q1/Q2).
+catalog:
+- 4
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Consolidado
+    nth: 0
+    range: A1:E8
+    header_row: 1
+    header_rows: 2
+    row_count: 6
+    issues:
+    - code: HEADER|MERGED
+    columns:
+    - name: regiao
+      type: STRING
+    - name: vendas_q1
+      type: BIGINT
+    - name: vendas_q2
+      type: BIGINT
+    - name: custos_q1
+      type: BIGINT
+    - name: custos_q2
+      type: BIGINT
+    delta:
+      row_count: 6
+      values:
+      - source_row: 3
+        column: regiao
+        equals: Norte
+      - source_row: 8
+        column: custos_q2
+        equals: '60'
+      comments:
+        vendas_q1: Vendas

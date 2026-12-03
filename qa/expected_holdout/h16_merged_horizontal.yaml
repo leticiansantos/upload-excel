@@ -1,0 +1,23 @@
+fixture: h16_merged_horizontal.xlsx
+description: 'Tabela A1:E10 em que a linha 6 tem as colunas B:D mescladas horizontalmente com um único texto (''Sem informação (B:D mesclado)'').
+  Afirmado apenas: o aviso MERGED_CELLS é emitido e o arquivo é convertível. AMBÍGUO (não afirmado): se o valor é replicado nas 3 colunas, só
+  na 1ª (demais NULL) ou se a linha é descartada; contagem de linhas e tipos.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count_min: 1
+  convertible: true
+  file_issues:
+  - code: MERGED_CELLS
+    severity: warning
+  forbidden_issues:
+  - CORRUPT
+  blocks:
+  - sheet: Dados
+    nth: 0
+    header_row: 1
+    issues:
+    - code: MERGED_CELLS
+      severity: warning

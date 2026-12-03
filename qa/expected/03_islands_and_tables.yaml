@@ -1,0 +1,90 @@
+fixture: 03_islands_and_tables.xlsx
+description: Três ilhas de dados numa aba e duas Excel Tables (ListObjects), uma com linha de total.
+catalog:
+- 2
+- 19
+password: null
+expect:
+  format: xlsx
+  block_count: 5
+  convertible: true
+  blocks:
+  - sheet: Resumo
+    range: A1:C6
+    nth: 0
+    source: detected_island
+    row_count: 5
+    columns:
+    - name: mes
+      type: STRING
+    - name: receita
+      type: BIGINT
+    - name: despesa
+      type: BIGINT
+    delta:
+      row_count: 5
+      values:
+      - source_row: 6
+        column: receita
+        equals: '5000'
+  - sheet: Resumo
+    range: E1:G4
+    nth: 1
+    source: detected_island
+    row_count: 3
+    columns:
+    - name: indicador
+    - name: valor
+    - name: unidade
+      type: STRING
+    delta:
+      row_count: 3
+      values:
+      - source_row: 4
+        column: valor
+        equals: '87.5'
+  - sheet: Resumo
+    range: A10:B13
+    nth: 2
+    source: detected_island
+    row_count: 3
+    header_row: 10
+    columns:
+    - name: observacao
+    - name: responsavel
+    delta:
+      row_count: 3
+      values:
+      - source_row: 13
+        column: responsavel
+        equals: Célia
+  - sheet: Tabelas
+    range: B2:D7
+    nth: 0
+    source: excel_table
+    header_row: 2
+    row_count: 5
+    columns:
+    - name: produto
+    - name: unidades
+      type: BIGINT
+    - name: receita
+    delta:
+      row_count: 5
+      sql:
+      - query: SELECT sum(unidades) FROM {table}
+        equals:
+        - - '44'
+  - sheet: Tabelas
+    nth: 1
+    source: excel_table
+    header_row: 2
+    row_count: 3
+    excluded_rows_contains_or_absent:
+    - 6
+    delta:
+      row_count: 3
+      sql:
+      - query: SELECT sum(meta) FROM {table}
+        equals:
+        - - '600'

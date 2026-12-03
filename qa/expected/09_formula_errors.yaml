@@ -1,0 +1,43 @@
+fixture: 09_formula_errors.xlsx
+description: 'Coluna Margem com #DIV/0!, #N/A e #REF! (cache tipo erro) e um texto literal ''#N/A'' na coluna Obs.'
+catalog:
+- 8
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Margens
+    nth: 0
+    range: A1:D11
+    row_count: 10
+    status: warning
+    issues:
+    - code: FORMULA_ERROR|CELL_ERROR|ERROR_VALUE|ERROR
+      severity: warning
+      column: margem
+      affected_count: 3
+    delta:
+      row_count: 10
+      result_status: converted_with_warnings
+      values:
+      - source_row: 4
+        column: margem
+        is_null: true
+      - source_row: 6
+        column: margem
+        is_null: true
+      - source_row: 8
+        column: margem
+        is_null: true
+      - source_row: 2
+        column: margem
+        equals: '0.4'
+      - source_row: 10
+        column: obs
+        equals: '#N/A'
+      sql:
+      - query: SELECT count(*) FROM {table} WHERE margem IS NULL
+        equals:
+        - - '3'

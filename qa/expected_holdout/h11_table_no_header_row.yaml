@@ -1,0 +1,23 @@
+fixture: h11_table_no_header_row.xlsx
+description: 'Tabela do Excel (ListObject) com headerRowCount=0: A1:C8 contém apenas dados (8 linhas), sem linha de cabeçalho nas células. Nenhuma
+  linha de dados pode ser consumida como cabeçalho: 8 linhas ingeridas, _source_row de 1 a 8. AMBÍGUO: nomes das colunas (Produto/Qtd/Preco do
+  XML da tabela, Column1.., col_1.. ou valores da linha 1) e o campo source (excel_table vs detecção) — não afirmados.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Dados
+    nth: 0
+    row_count: 8
+    delta:
+      row_count: 8
+      sql:
+      - query: SELECT count(*), min(_source_row), max(_source_row) FROM {table}
+        equals:
+        - - '8'
+          - '1'
+          - '8'

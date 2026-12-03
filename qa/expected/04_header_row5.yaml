@@ -1,0 +1,37 @@
+fixture: 04_header_row5.xlsx
+description: Título mesclado, notas acima e cabeçalho real na linha 5.
+catalog:
+- 3
+- 4
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Relatório
+    nth: 0
+    range: A5:D25
+    header_row: 5
+    header_rows: 1
+    row_count: 20
+    issues:
+    - code: HEADER
+    columns:
+    - name: filial
+      type: STRING
+    - name: data
+      type: DATE
+    - name: produto
+      type: STRING
+    - name: valor
+      type: BIGINT
+    delta:
+      row_count: 20
+      values:
+      - source_row: 6
+        column: data
+        equals: '2026-03-01'
+      - source_row: 25
+        column: valor
+        equals: '290'

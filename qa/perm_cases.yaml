@@ -1,0 +1,93 @@
+# Permission / negative cases for `run_matrix.py --perm-cases`.
+# Replace the example catalogs below with ones from your workspace (run as a NON metastore admin).
+# Fixtures are file names inside qa/fixtures/.
+cases:
+  - name: targets_check_ok_qa_schema
+    endpoint: targets_check
+    target: {catalog: qa_catalog, schema: excel_ingestion_qa}
+    tables: [{name: qa_perm_probe, mode: overwrite}]
+    expect: {http: 200, ok: true}
+
+  - name: targets_check_nonexistent_catalog
+    endpoint: targets_check
+    target: {catalog: qa_nonexistent_catalog_zz, schema: default}
+    expect: {http: 200, ok: false, failing_check: "CATALOG_EXISTS"}
+
+  - name: targets_check_no_create_table_samples
+    endpoint: targets_check
+    target: {catalog: samples, schema: nyctaxi}
+    tables: [{name: qa_perm_probe, mode: overwrite}]
+    expect: {http: 200, ok: false, failing_check: "CREATE_TABLE"}
+
+  - name: targets_check_no_create_table_other_user
+    endpoint: targets_check
+    target: {catalog: other_user_catalog, schema: persona_lens}
+    tables: [{name: qa_perm_probe, mode: overwrite}]
+    expect: {http: 200, ok: false, failing_check: "CREATE_TABLE"}
+
+  - name: targets_check_missing_schema_no_create_schema
+    endpoint: targets_check
+    target: {catalog: other_user_catalog, schema: qa_should_not_exist}
+    expect: {http: 200, ok: false, failing_check: "SCHEMA_EXISTS"}
+
+  - name: targets_check_broken_storage_valid_grants
+    endpoint: targets_check
+    target: {catalog: broken_storage_catalog, schema: default}
+    tables: [{name: qa_perm_probe, mode: overwrite}]
+    expect: {http: 200, ok: false}
+
+  - name: ingestion_denied_samples
+    endpoint: ingestion
+    fixture: 01_clean_single.xlsx
+    target: {catalog: samples, schema: nyctaxi}
+    mode: overwrite
+    expect: {http: 403, error_code: "PERMISSION_DENIED"}
+
+  - name: ingestion_nonexistent_catalog
+    endpoint: ingestion
+    fixture: 01_clean_single.xlsx
+    target: {catalog: qa_nonexistent_catalog_zz, schema: default}
+    mode: overwrite
+    expect: {http: 403}
+
+  - name: create_schema_denied
+    endpoint: create_schema
+    target: {catalog: other_user_catalog, schema: qa_should_not_exist}
+    expect: {http: 403, error_code: "PERMISSION_DENIED"}
+
+  - name: targets_check_injection_in_catalog
+    endpoint: targets_check
+    target: {catalog: "x`; DROP TABLE qa_catalog.excel_ingestion_qa._ingestion_log; --", schema: default}
+    expect: {http: 400}
+
+  - name: fail_if_exists_twice
+    type: fail_if_exists_twice
+    fixture: 01_clean_single.xlsx
+    target: {catalog: qa_catalog, schema: excel_ingestion_qa}
+
+  - name: append_mismatch
+    type: append_mismatch
+    fixture_a: 01_clean_single.xlsx
+    fixture_b: 02_multi_tab_hidden.xlsx
+    target: {catalog: qa_catalog, schema: excel_ingestion_qa}
+
+  - name: bad_table_name
+    type: bad_table_name
+    fixture: 01_clean_single.xlsx
+    target: {catalog: qa_catalog, schema: excel_ingestion_qa}
+    names: ["x; DROP TABLE y", "`evil`", "a` ; DROP TABLE `_ingestion_log", "__LONG300__", "", "1abc", "naïve name", "SELECT"]
+
+  - name: formula_no_cache_exclude_column
+    type: exclude_column_then_ingest
+    fixture: 08_formulas_no_cache.xlsx
+    column: total
+    rows: 10
+    target: {catalog: qa_catalog, schema: excel_ingestion_qa}
+
+  - name: numeric_header_user_override
+    type: override_header
+    dir: fixtures_holdout
+    fixture: h02_numeric_header_years.xlsx
+    header_row: 1
+    rows: 10
+    target: {catalog: qa_catalog, schema: excel_ingestion_qa}

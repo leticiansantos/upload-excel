@@ -1,0 +1,41 @@
+fixture: 26_legacy.xls
+description: Formato legado .xls (BIFF8) com datas, célula mesclada e acentos.
+catalog:
+- 1
+- 5
+- 16
+password: null
+expect:
+  format: xls
+  sheet_count: 2
+  convertible: true
+  blocks:
+  - sheet: Vendas
+    nth: 0
+    range: A1:D5
+    row_count: 4
+    columns:
+    - name: regiao
+    - name: data
+      type: DATE
+    - name: valor
+    - name: observacao
+      type: STRING
+    delta:
+      row_count: 4
+      values:
+      - source_row: 2
+        column: data
+        equals: '2026-02-01'
+      - source_row: 3
+        column: regiao
+        equals: Sul
+      - source_row: 4
+        column: observacao
+        equals: maçã
+      - source_row: 5
+        column: valor
+        equals: '1003.5'
+  - sheet: Resumo
+    nth: 0
+    row_count: 1

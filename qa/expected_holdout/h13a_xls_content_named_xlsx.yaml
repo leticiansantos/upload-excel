@@ -1,0 +1,40 @@
+fixture: h13a_xls_content_named_xlsx.xlsx
+description: 'Arquivo .xls (BIFF8, xlwt) salvo com extensão .xlsx. AMBÍGUO: o conversor pode detectar o formato pelo conteúdo (então deve converter
+  corretamente 5 linhas) OU recusar com erro claro (UNSUPPORTED_FORMAT|FILE_CORRUPT). Qualquer uma é aceita (alternatives); o que não é aceito
+  é um resultado ''ok'' com dados errados/vazios, ou erro sem issue explicativa. Delta não afirmado no ramo de erro.'
+catalog:
+- holdout
+password: null
+expect:
+  alternatives:
+  - file_status: ok|warning
+    convertible: true
+    block_count: 1
+    blocks:
+    - sheet: Dados
+      nth: 0
+      row_count: 5
+      columns:
+      - name: id
+        type: BIGINT
+      - name: nome
+        type: STRING
+      - name: valor
+        type: DOUBLE
+      delta:
+        row_count: 5
+        values:
+        - source_row: 2
+          column: nome
+          equals: José
+        - source_row: 3
+          column: valor
+          equals: '20.25'
+        - source_row: 6
+          column: nome
+          equals: Caio
+  - file_status: error
+    convertible: false
+    file_issues:
+    - code: UNSUPPORTED_FORMAT|FILE_CORRUPT
+      severity: error

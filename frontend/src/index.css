@@ -1,0 +1,76 @@
+@import "@databricks/appkit-ui/styles.css";
+@import "@fontsource-variable/dm-sans";
+@source "./";
+
+/* Databricks brand tokens (Lava / Navy / Oat). Primary uses Lava-700 for AA contrast with white text. */
+:root, :root.light {
+  --lava: #FF3621; --lava-700: #C42B1C; --lava-800: #A82317;
+  --navy: #1B3139; --navy-800: #0B2026; --navy-600: #2D4650;
+  --oat: #F9F7F4; --oat-dark: #EEEDE9;
+  --gray-text: #5A6F77; --gray-line: #DCE0E2;
+  --ok-fg: #0B6B34; --ok-bg: #E4F4EA; --ok-bd: #A9D8BC;
+  --warn-fg: #7A4B00; --warn-bg: #FFF1D1; --warn-bd: #EFCB7A;
+  --err-fg: #A8231A; --err-bg: #FDE8E6; --err-bd: #F2B5AF;
+  --info-fg: #1D4F7C; --info-bg: #E6F0F9; --info-bd: #B3D0EA;
+
+  --background: #F9F7F4; --foreground: #1B3139;
+  --card: #FFFFFF; --card-foreground: #1B3139;
+  --popover: #FFFFFF; --popover-foreground: #1B3139;
+  --primary: #C42B1C; --primary-foreground: #FFFFFF;
+  --secondary: #EEEDE9; --secondary-foreground: #1B3139;
+  --muted: #EEEDE9; --muted-foreground: #5A6F77;
+  --accent: #EEEDE9; --accent-foreground: #1B3139;
+  --destructive: #A8231A; --destructive-foreground: #FFFFFF;
+  --success: #0B6B34; --success-foreground: #FFFFFF;
+  --warning: #FFF1D1; --warning-foreground: #7A4B00;
+  --border: #DCE0E2; --input: #C5CCD0; --ring: #FF3621;
+  --radius: 0.375rem;
+  color-scheme: light;
+}
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: var(--background); color: var(--foreground);
+  font-family: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--lava); outline-offset: 2px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+
+/* Status chips */
+.chip { display:inline-flex; align-items:center; gap:4px; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid; white-space:nowrap; }
+.chip-ok { color:var(--ok-fg); background:var(--ok-bg); border-color:var(--ok-bd); }
+.chip-warning { color:var(--warn-fg); background:var(--warn-bg); border-color:var(--warn-bd); }
+.chip-error { color:var(--err-fg); background:var(--err-bg); border-color:var(--err-bd); }
+.chip-info { color:var(--info-fg); background:var(--info-bg); border-color:var(--info-bd); }
+.chip-neutral { color:var(--gray-text); background:var(--oat-dark); border-color:var(--gray-line); }
+
+/* Panels */
+.panel { background:#fff; border:1px solid var(--gray-line); border-radius:8px; }
+.panel-h { padding:10px 14px; border-bottom:1px solid var(--gray-line); font-weight:600; display:flex; align-items:center; gap:8px; }
+.panel-b { padding:14px; }
+.page-title { font-size:20px; font-weight:700; letter-spacing:-0.01em; margin:0 0 2px; }
+.page-sub { color:var(--gray-text); margin:0 0 16px; }
+.callout { display:flex; gap:10px; padding:10px 12px; border-radius:6px; border:1px solid; font-size:13px; }
+.callout-ok { color:var(--ok-fg); background:var(--ok-bg); border-color:var(--ok-bd); }
+.callout-warning { color:var(--warn-fg); background:var(--warn-bg); border-color:var(--warn-bd); }
+.callout-error { color:var(--err-fg); background:var(--err-bg); border-color:var(--err-bd); }
+.callout-info { color:var(--info-fg); background:var(--info-bg); border-color:var(--info-bd); }
+
+/* Data grid */
+.grid-wrap { overflow:auto; border:1px solid var(--gray-line); border-radius:6px; max-height:360px; background:#fff; }
+.dgrid { border-collapse:separate; border-spacing:0; font-size:12.5px; min-width:100%; }
+.dgrid th { position:sticky; top:0; z-index:1; background:var(--oat-dark); text-align:left; font-weight:600; padding:6px 10px; border-bottom:1px solid var(--gray-line); border-right:1px solid var(--gray-line); white-space:nowrap; }
+.dgrid td { padding:4px 10px; border-bottom:1px solid #EEF0F1; border-right:1px solid #F1F2F3; white-space:nowrap; max-width:280px; overflow:hidden; text-overflow:ellipsis; }
+.dgrid td.num { text-align:right; font-variant-numeric:tabular-nums; }
+.dgrid td.null { color:#98A6AC; font-style:italic; }
+.dgrid tr.excluded td { background:#FFF7E6; text-decoration:line-through; color:#8A7A5A; }
+.dgrid .rownum { position:sticky; left:0; background:var(--oat); color:var(--gray-text); text-align:right; font-variant-numeric:tabular-nums; }
+.dgrid th.rownum { z-index:2; }
+.fade-in { animation: fi .18s ease-out; } @keyframes fi { from{transform:translateY(3px)} to{transform:none} }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation:none } }
+
+/* Wide content (e.g. 250-column previews) must scroll inside its own container, never stretch the page. */
+main, main div, main section, main details { min-width: 0; }
+.grid-wrap { max-width: 100%; }
+main label[for] { display:inline-block; margin-bottom:3px; }

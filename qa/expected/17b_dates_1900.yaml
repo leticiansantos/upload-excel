@@ -1,0 +1,36 @@
+fixture: 17b_dates_1900.xlsx
+description: 'Sistema 1900: data após o 29/02/1900 fictício do Lotus, ano 2000 bissexto, número serial SEM formato de data (deve continuar número)
+  e coluna só-hora.'
+catalog:
+- 16
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Datas
+    nth: 0
+    row_count: 3
+    columns:
+    - name: evento
+    - name: data
+      type: DATE
+    - name: serial_sem_formato
+      type: BIGINT
+    - name: hora
+    delta:
+      row_count: 3
+      values:
+      - source_row: 2
+        column: data
+        equals: '1900-03-01'
+      - source_row: 3
+        column: data
+        equals: '2000-02-29'
+      - source_row: 4
+        column: data
+        equals: '2026-11-19'
+      - source_row: 2
+        column: serial_sem_formato
+        equals: '46000'

@@ -1,0 +1,19 @@
+fixture: 23_empty_sheet.xlsx
+description: Aba totalmente vazia, aba só com formatação (células em branco formatadas) e aba com 3 linhas.
+catalog:
+- 21
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  sheet_blocks:
+    Vazia: 0
+    SoFormatacao: 0
+  blocks:
+  - sheet: Dados
+    nth: 0
+    range: A1:B4
+    row_count: 3
+    delta:
+      row_count: 3

@@ -1,0 +1,95 @@
+bundle:
+  name: excel-to-delta
+
+# NOTE: do NOT set `mode: development` - it prefixes the app name (e.g. "[dev user] excel-to-delta").
+# Runtime config (command + env) lives here, per target, instead of app.yaml: the bundle generates app.yaml at deploy time.
+sync:
+  # Bundle sync does not use .databricksignore; sync.exclude/include are the mechanism.
+  exclude:
+    - "**/node_modules/**"
+    - "**/__pycache__/**"
+    - "**/*.pyc"
+    - "backend/.venv/**"
+    - "**/.venv/**"
+    - ".team/**"
+    - "tasks/**"
+    - "qa/**"
+    - "frontend/src/**"
+    - "frontend/screenshots/**"
+    - "frontend/*.tsbuildinfo"
+    - "scripts/**"
+    - "CLAUDE.local.md"
+    - "databricks.yml.example"
+    - "README.md"
+    - ".databricks/**"
+  include:
+    - "frontend/dist/**"   # prebuilt React app served by the backend
+
+variables:
+  app_name:
+    description: Databricks App name (<=26 chars, lowercase, hyphens)
+  warehouse_id:
+    description: SQL warehouse used for Delta writes and permission checks
+  default_catalog:
+    description: Default target catalog shown in the UI (user can change it)
+  default_schema:
+    description: Default target schema; the staging volume _excel_uploads lives here
+    default: excel_ingestion
+  max_file_mb:
+    default: "50"
+
+resources:
+  apps:
+    excel_to_delta:
+      name: ${var.app_name}
+      description: Upload Excel files into Unity Catalog Delta tables (on behalf of the user)
+      source_code_path: .
+      config:
+        # Databricks Apps injects DATABRICKS_APP_PORT; uvicorn gets it via shell expansion (default 8000).
+        command:
+          - sh
+          - -c
+          - exec uvicorn backend.app.main:app --host 0.0.0.0 --port "${DATABRICKS_APP_PORT:-8000}"
+        env:
+          - name: WAREHOUSE_ID
+            value: ${var.warehouse_id}
+          - name: DEFAULT_CATALOG
+            value: ${var.default_catalog}
+          - name: DEFAULT_SCHEMA
+            value: ${var.default_schema}
+          - name: STAGING_VOLUME
+            value: ${var.default_catalog}.${var.default_schema}._excel_uploads
+          - name: MAX_FILE_MB
+            value: ${var.max_file_mb}
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+      # On-behalf-of-user scopes (docs: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth)
+      user_api_scopes:
+        - sql                       # SQL warehouse (statement execution)
+        - files                     # Files API: upload to UC volume
+        - catalog.catalogs:read     # list catalogs
+        - catalog.schemas:read      # list schemas
+        - catalog.tables:read       # list/inspect tables
+
+targets:
+  # Example target. Copy this file to databricks.yml (git-ignored) and replace the <...> placeholders.
+  dev:
+    default: true
+    workspace:
+      host: https://<your-workspace-host>          # e.g. https://adb-1234567890123456.7.azuredatabricks.net
+    variables:
+      app_name: excel-to-delta
+      warehouse_id: <your-sql-warehouse-id>
+      default_catalog: <your-catalog>
+
+  # Add more targets (e.g. prod) following the same shape:
+  # prod:
+  #   workspace:
+  #     host: https://<another-workspace-host>
+  #   variables:
+  #     app_name: excel-to-delta
+  #     warehouse_id: <warehouse-id>
+  #     default_catalog: <catalog>

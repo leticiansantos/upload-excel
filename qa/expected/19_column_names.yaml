@@ -1,0 +1,32 @@
+fixture: 19_column_names.xlsx
+description: Cabeçalhos com acento, vazio, duplicados (inclusive só por caixa), iniciando com dígito, palavra reservada e símbolos.
+catalog:
+- 18
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Nomes
+    nth: 0
+    range: A1:K7
+    row_count: 6
+    columns_valid_names: true
+    columns_subset: true
+    columns:
+    - name: preco_unitario
+    - name: col_2
+    - name: preco_unitario_2
+    - name: descricao_do_item
+    - name: espaco
+    - name: acao_reacao
+    delta:
+      row_count: 6
+      comments:
+        preco_unitario: Preço Unitário
+        descricao_do_item: Descrição do Item
+      values:
+      - source_row: 3
+        column: preco_unitario_2
+        equals: '2'

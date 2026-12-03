@@ -1,0 +1,33 @@
+# Local deployment config (copy databricks.yml.example -> databricks.yml)
+databricks.yml
+.databricks/
+
+# Local agent / planning state
+.team/
+.isaac/
+.claude/
+CLAUDE.local.md
+tasks/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+
+# Node / frontend build
+node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/screenshots/
+
+# QA run outputs (environment-specific)
+qa/results/
+qa/report.md
+
+# Env / OS
+.env
+.env.*
+.DS_Store

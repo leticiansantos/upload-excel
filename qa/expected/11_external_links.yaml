@@ -1,0 +1,30 @@
+fixture: 11_external_links.xlsx
+description: Fórmulas que apontam para outra pasta (Orcamento_2026.xlsx) com valor em cache 'congelado'.
+catalog:
+- 6
+- 10
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  file_issues:
+  - code: EXTERNAL
+    severity: warning
+  blocks:
+  - sheet: Orcamento
+    nth: 0
+    row_count: 4
+    columns:
+    - name: item
+    - name: orcado
+    - name: realizado
+    delta:
+      row_count: 4
+      values:
+      - source_row: 2
+        column: orcado
+        equals: '1500'
+      - source_row: 5
+        column: orcado
+        equals: '4100'

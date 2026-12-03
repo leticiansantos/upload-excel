@@ -1,0 +1,38 @@
+fixture: h05b_dimension_a1_only.xlsx
+description: 'Tag <dimension> dizendo apenas ''A1'' enquanto os dados reais são A1:D30: o conversor não pode confiar na dimensão e deve ler as
+  29 linhas de dados (e 4 colunas).'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Dados
+    nth: 0
+    range: A1:D30
+    header_row: 1
+    row_count: 29
+    columns:
+    - name: id
+      type: BIGINT
+    - name: nome
+      type: STRING
+    - name: qtd
+      type: BIGINT
+    - name: valor
+      type: DOUBLE
+    delta:
+      row_count: 29
+      values:
+      - source_row: 30
+        column: nome
+        equals: Nome 29
+      - source_row: 30
+        column: qtd
+        equals: '58'
+      sql:
+      - query: SELECT sum(qtd) FROM {table}
+        equals:
+        - - '870'

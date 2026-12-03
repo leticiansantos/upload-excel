@@ -1,0 +1,26 @@
+fixture: 14_charts_images_validation.xlsx
+description: Dados + gráfico embutido + imagem + comentário + validação + formatação condicional; uma chartsheet e uma aba só com imagem.
+catalog:
+- 13
+- 23
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  sheet_blocks:
+    Imagem: 0
+  file_issues:
+  - code: CHART|DRAWING|IMAGE|OBJECT
+    severity: info
+  blocks:
+  - sheet: Dados
+    nth: 0
+    range: A1:C7
+    row_count: 6
+    delta:
+      row_count: 6
+      values:
+      - source_row: 7
+        column: valor
+        equals: '85'

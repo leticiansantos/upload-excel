@@ -1,0 +1,26 @@
+fixture: h02_numeric_header_years.xlsx
+description: 'Cabeçalho com anos como NÚMEROS (2024, 2025, 2026) sobre dados numéricos: a linha 1 deve continuar sendo o cabeçalho (10 linhas
+  de dados, a primeira linha de dados é a 2). AMBÍGUO: nomes finais das colunas (_2024 ou col_2024) — só se exige nomes válidos e únicos.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Anos
+    nth: 0
+    range: A1:C11
+    header_row: 1
+    header_rows: 1
+    row_count: 10
+    columns_valid_names: true
+    delta:
+      row_count: 10
+      sql:
+      - query: SELECT count(*), min(_source_row), max(_source_row) FROM {table}
+        equals:
+        - - '10'
+          - '2'
+          - '11'

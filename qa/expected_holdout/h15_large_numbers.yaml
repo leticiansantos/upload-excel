@@ -1,0 +1,66 @@
+fixture: h15_large_numbers.xlsx
+description: 'Precisão: ''id_num'' com inteiros numéricos de 15 dígitos (123456789012345, ...) deve ficar BIGINT e exato (sem 1.23456789012345E14
+  nem perda); ''id_txt'' guarda ids de 16 dígitos como TEXTO (''9007199254740993'' > 2^53) e o valor deve permanecer exatamente ''9007199254740993''
+  (nunca 9007199254740992 por passar por double); ''valor'' (formato moeda; 0,1+0,2 como fórmula e como número) -> DECIMAL(38,10) com 0.3 na linha
+  2 (sem 0.30000000000000004). AMBÍGUO (não afirmado): tipo de ''id_txt'' (STRING ou BIGINT, desde que exato), zero negativo em ''ajuste'' (-0.0
+  vs 0) e se aparece FORMULAS_CACHED.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Precisao
+    nth: 0
+    range: A1:D7
+    header_row: 1
+    row_count: 6
+    columns:
+    - name: id_num
+      type: BIGINT
+    - name: id_txt
+    - name: valor
+      type: DECIMAL(38,10)
+    - name: ajuste
+    delta:
+      row_count: 6
+      types:
+        id_num: BIGINT
+        valor: DECIMAL(38,10)
+      values:
+      - source_row: 2
+        column: id_num
+        equals: '123456789012345'
+      - source_row: 3
+        column: id_num
+        equals: '123456789012346'
+      - source_row: 4
+        column: id_num
+        equals: '999999999999999'
+      - source_row: 2
+        column: id_txt
+        equals: '9007199254740993'
+      - source_row: 3
+        column: id_txt
+        equals: '9007199254740995'
+      - source_row: 7
+        column: id_txt
+        equals: '9007199254740999'
+      - source_row: 2
+        column: valor
+        equals: '0.3'
+      - source_row: 3
+        column: valor
+        equals: '0.3'
+      - source_row: 4
+        column: valor
+        equals: '1234.5'
+      sql:
+      - query: SELECT CAST(id_txt AS STRING) FROM {table} WHERE _source_row = 2
+        equals:
+        - - '9007199254740993'
+      - query: SELECT sum(id_num) FROM {table}
+        equals:
+        - - '1346913578024733'

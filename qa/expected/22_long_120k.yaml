@@ -1,0 +1,38 @@
+fixture: 22_long_120k.xlsx
+description: 'Planilha longa: 120.000 linhas × 6 colunas (streaming / desempenho).'
+catalog:
+- 22
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Transacoes
+    nth: 0
+    range: A1:F120001
+    row_count: 120000
+    columns:
+    - name: id
+      type: BIGINT
+    - name: data
+      type: DATE
+    - name: categoria
+    - name: quantidade
+      type: BIGINT
+    - name: preco
+    - name: estornado
+      type: BOOLEAN
+    delta:
+      row_count: 120000
+      sql:
+      - query: SELECT sum(id), sum(quantidade), count_if(estornado), count(DISTINCT _source_row) FROM {table}
+        equals:
+        - - '7200060000'
+          - '660000'
+          - '2400'
+          - '120000'
+      values:
+      - source_row: 120001
+        column: id
+        equals: '120000'

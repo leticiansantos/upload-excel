@@ -1,0 +1,33 @@
+fixture: h04_far_sparse_cell.xlsx
+description: 'Dados em A1:C11 e uma célula perdida ''x'' em Z5000. Não pode surgir um bloco de ~5000 linhas (max_block_rows); o bloco A1:C11 deve
+  ter 10 linhas. AMBÍGUO: se a célula Z5000 vira um bloco extra (BLOCK_NO_DATA/ilha de 1 célula) — permitido, mas jamais com mais de 100 linhas.'
+catalog:
+- holdout
+password: null
+expect:
+  format: xlsx
+  block_count_min: 1
+  max_block_rows: 100
+  convertible: true
+  blocks:
+  - sheet: Dados
+    nth: 0
+    range: A1:C11
+    header_row: 1
+    row_count: 10
+    columns:
+    - name: id
+      type: BIGINT
+    - name: produto
+      type: STRING
+    - name: preco
+      type: DOUBLE
+    delta:
+      row_count: 10
+      values:
+      - source_row: 11
+        column: produto
+        equals: Produto 10
+      - source_row: 11
+        column: preco
+        equals: '25'

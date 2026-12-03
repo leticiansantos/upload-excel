@@ -1,0 +1,71 @@
+fixture: 28_client_messy_report.xlsx
+description: 'Relatório ''de cliente'': título, cabeçalho em 2 linhas mesclado, região mesclada, subtotais por região, total geral, coluna oculta,
+  nota de rodapé e uma legenda ao lado.'
+catalog:
+- 3
+- 4
+- 5
+- 6
+- 14
+- 17
+- 19
+- 2
+password: null
+expect:
+  format: xlsx
+  convertible: true
+  block_count_min: 2
+  blocks:
+  - sheet: Relatório
+    nth: 0
+    range: A4:G15
+    header_row: 4
+    header_rows: 2
+    row_count: 10
+    excluded_rows_contains:
+    - 9
+    - 14
+    - 15
+    issues:
+    - code: MERGED
+    - code: TOTAL
+    columns_subset: true
+    columns:
+    - name: regiao
+      type: STRING
+    - name: vendedor
+      type: STRING
+    - name: faturamento_jan
+      type: DECIMAL(38,10)
+    - name: faturamento_fev
+      type: DECIMAL(38,10)
+    - name: faturamento_mar
+      type: DECIMAL(38,10)
+    - name: meta
+    delta:
+      row_count: 7
+      values:
+      - source_row: 6
+        column: regiao
+        equals: Sul
+      - source_row: 8
+        column: regiao
+        equals: Sul
+      - source_row: 13
+        column: regiao
+        equals: Sudeste
+      - source_row: 6
+        column: faturamento_jan
+        equals: '10000'
+      - source_row: 12
+        column: vendedor
+        equals: Fábio
+      sql:
+      - query: SELECT sum(faturamento_jan), count(*) FILTER (WHERE regiao IS NULL) FROM {table}
+        equals:
+        - - '70000'
+          - '0'
+  - sheet: Relatório
+    range: I4:J7
+    nth: 1
+    row_count: 3

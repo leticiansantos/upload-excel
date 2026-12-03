@@ -1,0 +1,41 @@
+fixture: 17_dates_1904.xlsx
+description: 'Sistema de datas 1904 (Mac antigo): uma leitura ingênua desloca as datas em 1462 dias (~4 anos).'
+catalog:
+- 16
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  blocks:
+  - sheet: Datas
+    nth: 0
+    row_count: 4
+    columns:
+    - name: evento
+    - name: data
+      type: DATE
+    - name: data_hora
+      type: TIMESTAMP
+    delta:
+      row_count: 4
+      types:
+        data: DATE
+        data_hora: TIMESTAMP
+      values:
+      - source_row: 2
+        column: data
+        equals: '2026-03-15'
+      - source_row: 3
+        column: data
+        equals: '2024-02-29'
+      - source_row: 4
+        column: data
+        equals: '1999-12-31'
+      sql:
+      - query: SELECT date_format(data_hora, 'yyyy-MM-dd HH:mm:ss') FROM {table} ORDER BY _source_row
+        equals:
+        - - '2026-03-15 14:30:00'
+        - - '2024-02-29 00:00:01'
+        - - '1999-12-31 23:59:59'
+        - - '2026-11-19 08:05:00'

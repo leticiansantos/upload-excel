@@ -1,0 +1,31 @@
+fixture: 15_hidden_rows_cols.xlsx
+description: 'Linhas 4–5 e coluna C ocultas: incluídas por padrão com aviso.'
+catalog:
+- 14
+password: null
+expect:
+  format: xlsx
+  block_count: 1
+  convertible: true
+  file_issues:
+  - code: HIDDEN
+    severity: info
+  blocks:
+  - sheet: Estoque
+    nth: 0
+    range: A1:D11
+    row_count: 10
+    columns:
+    - name: item
+    - name: local
+    - name: custo_interno
+    - name: saldo
+    delta:
+      row_count: 10
+      values:
+      - source_row: 4
+        column: saldo
+        equals: '98'
+      - source_row: 5
+        column: custo_interno
+        equals: '8'
