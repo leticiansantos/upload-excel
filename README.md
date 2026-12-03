@@ -8,7 +8,11 @@ A Databricks App that lets users upload Excel/CSV files (`.xlsx`, `.xlsm`, `.xls
 
 See `backend/INTERFACES.md` and `backend/ISSUE_CODES.md` for internals.
 
-<img width="1565" height="632" alt="Screenshot 2026-12-03 at 11 18 58" src="https://github.com/user-attachments/assets/7f979239-4b08-4c18-8736-41aab0cbb863" />
+<img width="1264" height="495" alt="Screenshot 2026-12-03 at 11 22 00" src="https://github.com/user-attachments/assets/fcafcb31-17dc-4e1a-8656-c8c228a67899" />
+
+<img width="1280" height="959" alt="Screenshot 2026-12-03 at 11 21 37" src="https://github.com/user-attachments/assets/04f3b88e-f91d-426d-89b4-635a686ff428" />
+
+<img width="1231" height="992" alt="Screenshot 2026-12-03 at 11 21 44" src="https://github.com/user-attachments/assets/3ff47fc2-cb9f-486c-8753-27cae35a730e" />
 
 
 ## Requirements
